@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#070c48" />
+    <meta
+      name="description"
+      content="Снежок — маленький новогодний тамагочи. Корми снеговика, лови снежинки и собирай наряды."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Снежок — новогодний тамагочи</title>
+  </head>
+  <body>
+    <main>
+      <div id="land"></div>
+      <div id="night"></div>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <button id="tree" aria-label="Зажечь фейерверк"></button>
+      <button id="home" aria-label="Уложить Снежка спать"></button>
+      <header>
+        <h1><i data-icon="snowflake"></i>Снежок</h1>
+        <button id="stats" aria-label="Самочувствие Снежка"></button>
+        <div id="tools">
+          <button id="coins" class="tile" aria-label="Звёзды и наряды">
+            <i data-icon="star"></i><span></span>
+          </button>
+          <button id="sound" class="tile" aria-label="Звук"></button>
+          <button id="options" class="tile" aria-label="Настройки"><i data-icon="gear"></i></button>
+        </div>
+      </header>
+      <div id="stage">
+        <div id="bubble" role="status"></div>
+        <div id="ground"></div>
+        <button id="pet" aria-label="Погладить Снежка">
+          <canvas id="sprite" width="112" height="112"></canvas>
+        </button>
+      </div>
+      <nav aria-label="Действия">
+        <button id="feed" class="key"><i data-icon="cookie"></i>Кормить</button>
+        <button id="play" class="key"><i data-icon="ball"></i>Играть</button>
+        <button id="dress" class="key"><i data-icon="hat"></i>Наряды</button>
+        <button id="sleep" class="key"><i data-icon="moon"></i><span>Спать</span></button>
+      </nav>
+      <section id="game" aria-label="Лови снежинки" hidden>
+        <div id="score" class="tile" aria-live="polite"></div>
+        <button id="stop" class="tile" aria-label="Закончить игру"><i data-icon="close"></i></button>
+      </section>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="paper">
+        <h2 id="heading"></h2>
+        <button class="tile" id="close" aria-label="Закрыть"><i data-icon="close"></i></button>
+        <div id="content"></div>
+      </div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
